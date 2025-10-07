@@ -1,0 +1,116 @@
+<div class="title">
+    <h1>Folha CRES - 24/mm/aaaa</h1>
+    <div class="container-action-bar">
+        <a href="" class="btn-link back-link">
+            <i class="bi bi-arrow-left"></i>
+            Voltar
+        </a>
+    </div>
+</div>
+
+<div class="container">
+    <h2>Extrator e Validador de Cronograma</h2><br>
+    <p>Instruções:</p>    
+    <p>1. Importe o arquivo <strong>TXT</strong> do cronograma.</p>
+    <p>2. Importe o arquivo <strong>Excel</strong> com as datas de referência.</p>
+    <p>3. Verifique as divergências no <strong>"Resultado da Validação"</strong>.</p>    
+    <div class="botoes-upload">
+      <!-- BOTÃO TXT -->
+      <button type="button" 
+              (click)="fileInputTxt.click()" 
+              class="upload-button">
+        Importar TXT
+      </button>
+      <input type="file" #fileInputTxt (change)="handleFileInput($event)" accept=".txt" class="hidden-input">
+      
+      <!-- NOVO BOTÃO EXCEL -->
+      <button type="button" 
+              (click)="fileInputExcel.click()" 
+              class="upload-button excel-button">
+        Importar Excel
+      </button>
+      <input type="file" #fileInputExcel (change)="handleExcelInput($event)" accept=".xlsx, .xls" class="hidden-input">
+    </div>
+    
+    <!-- === STATUS GERAL E COMPARAÇÃO === -->
+    <hr>
+    <h3>Resultado da Validação</h3>
+
+    <div class="status-validacao" [ngSwitch]="dadosParaExibir.comparacao.resultado">
+        
+        <p *ngSwitchCase="'Conforme'" class="msg-conformidade">
+            ✅ Folha gerenciada em <strong>conformidade</strong> com as datas enviadas pelo cliente!
+        </p>
+        
+        <p *ngSwitchCase="'Divergente'" class="msg-divergencia">
+            ❌ Foram encontradas <strong>divergências</strong> nas datas.
+        </p>
+        
+        <p *ngSwitchCase="'Aguardando'" style="color: gray">
+            Aguardando importação de TXT e Excel...
+        </p>
+    </div>
+
+    <!-- Exibição de Divergências -->
+    <div *ngIf="dadosParaExibir.comparacao.resultado === 'Divergente'" class="divergencias-box">
+        <h4>Divergências Encontradas:</h4>
+        <ul>
+            <li *ngFor="let div of dadosParaExibir.comparacao.divergencias" style="background-color: yellow;">{{ div }}</li>
+        </ul>
+    </div>
+
+    <!-- Tabela de Dados Brutos (TXT vs Excel) -->
+    <div *ngIf="dadosParaExibir.comparacao.resultado !== 'Aguardando'">
+        <hr>
+        
+        <h4>Dados Brutos (TXT vs Excel)</h4>
+
+        <p class="legenda">As datas abaixo são usadas na comparação (TXT é o valor extraído e Excel é o valor de referência).</p>
+
+        <div class="tabela-comparacao">
+            <!-- Cabeçalho da Tabela -->
+            <div class="linha-comparacao cabecalho">
+                <div class="coluna-etapa">Etapa</div>
+                <div class="coluna-txt">Data TXT</div>
+                <div class="coluna-excel">Data Excel</div>
+            </div>
+
+            <!-- Linhas de Dados cres -->
+            <div class="linha-comparacao" *ngIf="dadosParaExibir.cres.credito !== 'N/A'">
+                <div class="coluna-etapa">CRÉDITO</div>
+                <div class="coluna-txt">{{ dadosParaExibir.cres.credito }}</div>
+                <div class="coluna-excel">{{ buscarDataExcel('CRÉDITO') }}</div>
+            </div>
+            <div class="linha-comparacao" *ngIf="dadosParaExibir.cres.manutencao !== 'N/A'">
+                <div class="coluna-etapa">MANUTENÇÃO</div>
+                <div class="coluna-txt">{{ dadosParaExibir.cres.manutencao }}</div>
+                <div class="coluna-excel">{{ buscarDataExcel('MANUTENÇÃO') }}</div>
+            </div>
+            <div class="linha-comparacao" *ngIf="dadosParaExibir.cres.calculo !== 'N/A'">
+                <div class="coluna-etapa">CÁLCULO</div>
+                <div class="coluna-txt">{{ dadosParaExibir.cres.calculo }}</div>
+                <div class="coluna-excel">{{ buscarDataExcel('CÁLCULO') }}</div>
+            </div>
+
+            <!-- Linhas de Dados Auxílio Alimentação -->
+            <div class="linha-comparacao separador">Auxílio Alimentação</div>
+            
+            <div class="linha-comparacao" *ngIf="dadosParaExibir.auxilioAlimentacao.creditoAlimentacao !== 'N/A'">
+                <div class="coluna-etapa">CRÉDITO AUXÍLIO ALIMENTAÇÃO</div>
+                <div class="coluna-txt">{{ dadosParaExibir.auxilioAlimentacao.creditoAlimentacao }}</div>
+                <div class="coluna-excel">{{ buscarDataExcel('CRÉDITO AUXÍLIO ALIMENTAÇÃO') }}</div>
+            </div>
+            <div class="linha-comparacao" *ngIf="dadosParaExibir.auxilioAlimentacao.creditoConsignatarias !== 'N/A'">
+                <div class="coluna-etapa">CRÉDITO CONSIGNATÁRIAS</div>
+                <div class="coluna-txt">{{ dadosParaExibir.auxilioAlimentacao.creditoConsignatarias }}</div>
+                <div class="coluna-excel">{{ buscarDataExcel('CRÉDITO CONSIGNATÁRIAS') }}</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Mensagem de Erro -->
+    <div *ngIf="dadosParaExibir.statusTxt === 'Erro' || dadosParaExibir.statusExcel === 'Erro'" class="erro-mensagem">
+        Houve um erro no processamento do arquivo. Verifique se o formato está correto.
+    </div>
+</div>
+  

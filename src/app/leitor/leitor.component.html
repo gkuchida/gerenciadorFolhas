@@ -1,0 +1,26 @@
+<button (click)="simularLeituraDoArquivo()">
+    Processar Arquivo TXT e Extrair Dados
+  </button>
+  
+  <hr>
+  
+  <h2>Dados de Efetivos Extraídos</h2>
+  
+  <div class="card">
+    <h3>Relatório de Datas</h3>
+    
+    <p>
+      <strong>Data de Crédito:</strong> 
+      <span class="valor">{{ dadosParaExibir.credito }}</span>
+    </p>
+    
+    <p>
+      <strong>Data de Manutenção:</strong> 
+      <span class="valor">{{ dadosParaExibir.manutencao }}</span>
+    </p>
+    
+    <p>
+      <strong>Data de Cálculo:</strong> 
+      <span class="valor">{{ dadosParaExibir.calculo }}</span>
+    </p>
+  </div>

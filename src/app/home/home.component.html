@@ -1,0 +1,54 @@
+<div class="card-lateral">
+    <div class="card-body">
+                    <h2>Folha Ativos </h2>
+                    <h3>(normal - 13º salário)</h3>
+                    <p>1. Converter o arquivo em PDF para txt (utilizar o aplicativo PDF24), salvando em pasta local.</p>
+                    <p>2. Exportar o gerenciamento da folha no Meta 4 no formato Excel, salvando em pasta local.</p>
+                    <p>3. Selecionar o card da folha a ser conferida.</p>
+                    <p>4. Importar o arquivo txt e o arquivo em excel.</p>
+                    <p>5. Comparar as datas e fazer as alterações, quando necessário.</p>
+                    <hr class="separator-line">
+                    <h2>Folha Inativos</h2>
+                    <h3> (normal - 13º salário)</h3>
+                    <p>1. Verificar a data recebida por e-mail do cliente.</p>
+                    <p>2. Exportar o gerenciamento da folha no Meta 4 no formato Excel, salvando em pasta local.</p>
+                    <p>3. Selecionar o card da folha a ser conferida.</p>
+                    <p>4. Inserir a data recebida do cliente.</p>
+                    <p>5. Importar o arquivo em excel.</p>
+                    <p>6. Comparar as datas e fazer as alterações, quando necessário.</p>
+                    <hr class="separator-line">
+                    <h2>Folha Complementar</h2>
+                    <h3> (Ativos - Inativos)</h3>
+                    <p>1. Verificar a data recebida por e-mail do cliente.</p>
+                    <p>2. Exportar o gerenciamento da folha no Meta 4 no formato Excel, salvando em pasta local.</p>
+                    <p>3. Selecionar o card da folha a ser conferida.</p>
+                    <p>4. Inserir a data recebida do cliente.</p>
+                    <p>5. Importar o arquivo em excel.</p>
+                    <p>6. Comparar as datas e fazer as alterações, quando necessário.</p>
+    </div>
+</div>
+
+<div class="main-content-wrapper">
+    <div class="main-card-display"> 
+        <div class="row gy-4 cards">      
+            <ng-container *ngFor="let folha of folhas; let i = index">          
+                <ng-container *ngIf="i === 0 || folha.tipo !== folhas[i-1].tipo">              
+                    <div class="col-12 {{ i === 0 ? 'mt-0' : 'mt-5' }} folha-separador"> 
+                        <h4 class="group-title mb-2 text-start">{{ folha.tipo }}</h4>
+                        <hr class="separator-line">
+                    </div>
+            </ng-container>
+            <div class="col-4">
+                <div class="card shadow-sm h-100 text-white" [ngStyle]="{ 'background-color': folha.cor }">
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <h5 class="card-title mb-0">{{ folha.nome }}</h5>
+                            <button class="btn-circular" [routerLink]="folha.rota"><i class="bi bi-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>          
+            </ng-container>
+        </div>
+    </div>
+</div>

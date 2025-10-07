@@ -1,59 +1,36 @@
-# PdfExcelCompare
+# Validador de Datas Cliente-Meta4 (HTML/CSS)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.15.
+Este projeto consiste em uma interface HTML estática desenvolvida para auxiliar no processo de **conferência e validação de datas** de folhas de pagamento enviadas pelo cliente em comparação com as datas inseridas no sistema de gestão de recursos humanos **Meta4**.
 
-## Development server
+A ferramenta organiza as regras de validação por tipo de folha (card), facilitando a visualização e a auditoria manual das informações de data.
 
-To start a local development server, run:
+## 🎯 Objetivo
 
-```bash
-ng serve
-```
+Garantir que as datas de referência, competência e pagamento informadas pelo cliente estejam em conformidade com as datas cadastradas no Meta4, conforme as regras específicas de cada tipo de folha de pagamento.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## ⚙️ Funcionalidades
 
-## Code scaffolding
+O sistema é estruturado em cards, onde cada card representa um tipo de folha (ex: Mensal, 13º Salário, Férias, Complementar) e exibe as regras de comparação associadas.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+* **Cards Modulares:** Cada tipo de folha de pagamento possui um card dedicado.
+* **Regras Claras:** Dentro de cada card, são detalhadas as regras que devem ser seguidas para a validação das datas (ex: "Data de Pagamento do Cliente deve ser igual à Data de Pagamento do Meta4").
+* **Facilidade de Auditoria:** O layout é projetado para permitir que o auditor ou usuário insira (ou visualize) as datas e as compare visualmente com as regras expostas.
 
-```bash
-ng generate component component-name
-```
+## 📂 Estrutura do Projeto
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+O projeto é baseado principalmente em HTML e CSS, sendo a parte de CSS responsável pelo estilo e layout da aplicação.
 
-```bash
-ng generate --help
-```
+| Arquivo/Componente | Função |
+| :--- | :--- |
+| `index.html` | Contém a estrutura da página, os títulos, e os cards de cada folha. |
+| `style.css` | Contém o estilo (CSS) que define o visual, incluindo o `card-lateral` (para instruções/navegação) e o `main-card-display` (para o conteúdo principal). |
+| **`.card-lateral`** | Contém as instruções ou informações fixas, usando o estilo que garante o scroll interno (se maior que a tela). |
+| **`.main-content-wrapper`** | Contém os cards de cada folha para comparação de datas. |
 
-## Building
+## 🛠️ Como Utilizar
 
-To build the project run:
+1.  Baixe ou clone este repositório.
+2.  Abra o arquivo `index.html` em qualquer navegador web.
+3.  Utilize a área de cards (`main-card-display`) para inserir ou visualizar as datas do cliente e do Meta4 lado a lado, conforme as regras exibidas em cada card.
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+---

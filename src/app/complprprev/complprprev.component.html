@@ -1,0 +1,184 @@
+<div class="title">
+    <h1>Folha Complementar Inativos</h1>
+    <div class="container-action-bar">
+      <a href="" class="btn-link back-link">
+          <i class="bi bi-arrow-left"></i>
+          Voltar
+      </a>
+  </div>
+  </div>
+  
+  
+  <div class="p-8 min-h-screen bg-gray-100 dark:bg-gray-900 transition-colors duration-300 caixa">
+      <h2 class="text-3xl font-extrabold text-blue-800 dark:text-blue-400 mb-6 text-center">Validador de Cronograma</h2>
+      <div class="max-w-4xl mx-auto bg-white dark:bg-gray-800 shadow-2xl rounded-xl p-6 md:p-10">      
+        <!-- HEADER -->
+        
+        <p class="text-gray-600 dark:text-gray-400 mb-8" style="margin-left: 10px;">      
+        <p>Instruções:</p>    
+        <p>1. Preencha a data enviada pelo cliente no campo <strong>Data Base</strong>.</p>
+        <p>2. Importe o arquivo <strong>Excel</strong> no botão <strong>Upload</strong> com as datas configuradas no Meta 4.</p>
+        <p>3. Clique no botão <strong>Comparar Datas (Cliente vs. Meta4) </strong>e confira o resultado.</p>
+  
+        <div class="grid md:grid-cols-2 gap-8">
+          
+          <!-- CARD DE ENTRADA E CAMPOS GERADOS -->
+          <div class="md:col-span-1 space-y-4">
+            <h3>
+              1. Entrada e Datas do Cliente
+            </h3>
+            
+            <!-- INPUT DE DATA BASE -->
+            <div class="input-group">
+              <label for="dataCliente" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                Data Cálculo (Enviada pelo Cliente):
+              </label>
+              <input 
+                type="date" 
+                id="dataCliente" 
+                (change)="processarData($event)"
+                [ngModel]="dataEnviadaPeloCliente()" 
+                (ngModelChange)="dataEnviadaPeloCliente.set($event)"
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+              />
+              <br>
+              <label for="dataCliente" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                Data Crédito (Enviada pelo Cliente):
+              </label>
+              <input 
+                type="date" 
+                id="dataCreditoCliente" 
+                (change)="processarData($event)"
+                [ngModel]="dataCreditoCliente()" 
+                (ngModelChange)="dataCreditoCliente.set($event)"
+                class="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white"
+              />
+            </div>
+            
+          </div>
+          
+          <!-- CARD DE UPLOAD E COMPARAÇÃO -->
+          <div class="md:col-span-1 space-y-4">
+            <h3>
+              2. Upload
+            </h3>
+  
+            <div class="input-group">
+              <label for="excelFile" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                Anexar Arquivo Excel (.xlsx):
+              </label>
+              <input 
+                type="file" 
+                id="excelFile" 
+                (change)="onFileChange($event)"
+                accept=".xlsx"
+                class="mt-1 block w-full text-sm text-gray-500 dark:text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-blue-900 dark:file:text-blue-300 dark:hover:file:bg-blue-800"
+              />
+            </div>
+            <button
+              (click)="compararDatas()"
+              [disabled]="!dataEnviadaPeloCliente() || !excelData().length || isComparing()"
+              class="w-full py-2 px-4 rounded-lg text-blue-600 font-bold transition duration-300" style="background-color: #1E88E5; color: azure;"
+              [class.bg-blue-600]="dataEnviadaPeloCliente() && excelData().length && !isComparing()"
+              [class.hover:bg-blue-700]="dataEnviadaPeloCliente() && excelData().length && !isComparing()"
+              [class.bg-blue-400]="!dataEnviadaPeloCliente() || !excelData().length || isComparing()"
+              [class.cursor-not-allowed]="!dataEnviadaPeloCliente() || !excelData().length || isComparing()"
+            >
+              {{ isComparing() ? 'Comparando...' : 'Comparar Datas (Cliente vs. Meta4)' }}
+            </button>
+            
+            @if (errorMessage()) {
+              <div class="p-3 bg-red-100 dark:bg-red-900 border border-red-400 rounded-md text-red-700 dark:text-red-300">
+                Erro: {{ errorMessage() }}
+              </div>
+            }
+          </div>
+  
+        </div>
+  
+        <!-- DIVISOR -->
+        <hr class="my-8 border-gray-300 dark:border-gray-700">
+  
+        <!-- CARD DE RESULTADOS -->
+        @if (comparisonResults().length > 0) {
+          <div class="grid md:grid-cols-2 gap-8">
+            
+            <!-- RESULTADOS DE DIVERGÊNCIA (APENAS LINHAS COM PROBLEMAS) -->
+            <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-xl shadow-lg">
+              <h3 class="text-xl font-bold mb-4"
+                [class.text-red-600]="totalDivergencias() > 0"
+                [class.text-green-600]="totalDivergencias() === 0">
+                3. Resultado da Comparação (Divergências: {{ totalDivergencias() }})
+              </h3>
+              
+              <div class="space-y-3">
+                @if (totalDivergencias() > 0) {
+                  @for (result of comparisonResults(); track result.campo) {
+                    @if (result.divergencia) {
+                      <div class="p-3 rounded-lg flex justify-between items-center"
+                        [class.bg-red-200]="result.divergencia"
+                        [class.dark:bg-red-800]="result.divergencia"
+                        [class.text-red-800]="result.divergencia"
+                        [class.dark:text-red-200]="result.divergencia">
+                        <span class="font-medium" style="background-color: yellow;">
+                          DIVERGÊNCIA em {{ result.campo }}
+                        </span>                      
+                      </div>
+                    }
+                  }
+                } @else {
+                  <div class="p-3 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-lg text-center font-bold" style="background-color: #FFA500; color: #000080;">
+                    TODAS AS DATAS ESTÃO EM CONFORMIDADE.
+                  </div>
+                }
+              </div>
+            </div>
+  
+            <!-- TABELA DE CONFIGURAÇÃO (TODOS OS DETALHES) -->
+            <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-xl shadow-lg">
+              <h3 class="text-xl font-bold text-gray-800 dark:text-gray-200 mb-4">
+                4. Detalhes da Comparação
+              </h3>
+              
+              <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-600">
+                  <thead class="bg-gray-100 dark:bg-gray-600">
+                    <tr>
+                      <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider w-1/3">
+                        Campo
+                      </th>
+                      <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider w-1/3">
+                        Cliente
+                      </th>
+                      <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider w-1/3">
+                        Meta4
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                    @for (result of comparisonResults(); track result.campo) {
+                      <tr [class.bg-red-50]="result.divergencia" [class.dark:bg-red-950]="result.divergencia">
+                        <td class="px-3 py-3 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">
+                          {{ result.campo }}
+                        </td>
+                        <td class="px-3 py-3 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300">
+                          {{ formatarDataDisplay(result.sistema) }}
+                        </td>
+                        <!-- Removido o nome da coluna (K, L, M, N, O) daqui -->
+                        <td class="px-3 py-3 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300"
+                            [class.font-bold]="result.divergencia"
+                            [class.text-red-700]="result.divergencia"
+                            [class.dark:text-red-300]="result.divergencia">
+                          {{ formatarDataDisplay(result.excel) }}
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>              
+              </div>
+            </div>
+          </div>
+        }      
+      </div>
+    </div>
+  

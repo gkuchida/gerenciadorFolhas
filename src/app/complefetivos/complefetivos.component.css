@@ -1,0 +1,117 @@
+.title{
+    border: 1px solid #343a40;
+    border-radius: 8px;    
+    max-width: 40%;
+    margin: 10px auto 20px auto;    
+}
+
+h1{
+    font-size: 30px;
+    text-align: center;
+    margin-top: 30px;
+    color:#343A40;
+    margin-top: 10px;
+}
+
+h2 {
+    font-size: 36px;
+    color: #343A40;
+}
+
+h3 {
+    color: #333;
+    border-bottom: 2px solid #343a40;
+    padding-bottom: 5px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    margin-left: 10px;
+    font-size: 28px;    
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background-color: #ccc;
+    margin: 25px 0;
+}
+
+.caixa {
+    display: block; 
+    padding: 10px;
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 0 auto;
+    border: 1px solid #343a40;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.container-action-bar {
+    width: 90%;
+    max-width: 900px;
+    margin: 20px auto 10px auto; 
+    padding-left: 10px; 
+}
+
+.back-link {
+    display: inline-flex; 
+    align-items: center;
+    font-size: 16px;
+    color: #555555; 
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.back-link i {
+    margin-right: 5px; 
+}
+
+.back-link:hover {
+    color: #343a40;
+    text-decoration: underline;
+}  
+/* Estilo para cada grupo de label e input */
+div {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+label {
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 5px;
+    font-size: 0.95em;
+}
+
+input[type="date"],
+input[type="text"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%; 
+    box-sizing: border-box; 
+    margin-left: 10px;
+}
+
+/* Estilos específicos para campos automáticos (readonly) */
+input[readonly] {
+    background-color: #eee;
+    color: #333;
+    cursor: default;
+}
+
+/* Estilo para o campo de entrada principal */
+#dataCliente {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+
+/* Estilo para telas menores (responsividade) - Opcional, mas recomendado */
+@media (max-width: 768px) {
+    :host {
+        padding: 15px;
+        margin: 10px;
+    }
+}
